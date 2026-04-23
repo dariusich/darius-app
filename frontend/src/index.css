@@ -1,0 +1,75 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Outfit:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+    margin: 0;
+    font-family: 'Outfit', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-color: #FCF9F9;
+    color: #1A0A0C;
+}
+
+@layer base {
+    :root {
+        --background: 0 14% 98%;            /* #FCF9F9 */
+        --foreground: 350 38% 7%;           /* #1A0A0C */
+        --card: 0 0% 100%;
+        --card-foreground: 350 38% 7%;
+        --popover: 0 0% 100%;
+        --popover-foreground: 350 38% 7%;
+        --primary: 352 80% 34%;             /* #9B111E */
+        --primary-foreground: 0 0% 100%;
+        --secondary: 350 23% 93%;           /* #F4EAEB */
+        --secondary-foreground: 350 38% 7%;
+        --muted: 350 23% 93%;
+        --muted-foreground: 351 8% 39%;     /* #6B5B5D */
+        --accent: 350 23% 93%;
+        --accent-foreground: 352 80% 34%;
+        --destructive: 0 84% 60%;
+        --destructive-foreground: 0 0% 98%;
+        --border: 350 20% 90%;              /* #EAE0E1 */
+        --input: 350 20% 90%;
+        --ring: 352 80% 34%;
+        --radius: 0.75rem;
+    }
+}
+
+@layer base {
+    * { @apply border-border; }
+    body { @apply bg-background text-foreground; }
+    h1, h2, h3, h4, h5 { font-family: 'Playfair Display', Georgia, serif; }
+}
+
+/* Custom red ring for focus states */
+.focus-brand:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(155, 17, 30, 0.18);
+    border-color: #9B111E;
+}
+
+/* Grain texture overlay for depth */
+.grain::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.6 0 0 0 0 0.06 0 0 0 0 0.1 0 0 0 0.22 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+    opacity: 0.35;
+    mix-blend-mode: multiply;
+    pointer-events: none;
+}
+
+@layer base {
+    [data-debug-wrapper="true"] { display: contents !important; }
+    [data-debug-wrapper="true"] > * {
+        margin-left: inherit; margin-right: inherit; margin-top: inherit; margin-bottom: inherit;
+        padding-left: inherit; padding-right: inherit; padding-top: inherit; padding-bottom: inherit;
+        column-gap: inherit; row-gap: inherit; gap: inherit;
+        border-left-width: inherit; border-right-width: inherit; border-top-width: inherit; border-bottom-width: inherit;
+        border-left-style: inherit; border-right-style: inherit; border-top-style: inherit; border-bottom-style: inherit;
+        border-left-color: inherit; border-right-color: inherit; border-top-color: inherit; border-bottom-color: inherit;
+    }
+}
